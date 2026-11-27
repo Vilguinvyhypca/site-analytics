@@ -408,3 +408,10 @@ For future entries, copy this structure and replace every placeholder:
 - **Runtime update:** pinned this project to Node.js 24.22.3, updated the Linux staging unit and runbook to use the verified x64 runtime, and recorded the official archive SHA-256. The archive checksum was verified before installing a local development copy under `/home/seodev/.local/share`.
 - **Verification:** on Node 24.22.3, `npm run check` passed lint, type checks, 21 tests (8 database-only skips), and all workspace builds. `npm run test:db` passed all 15 tests, including migration checks, against disposable PostgreSQL. `git diff --check` passed.
 - **Next:** install the documented runtime and standard PostgreSQL on the Ubuntu MacBook, then complete private HTTPS access, backup/restore and service startup rehearsal. No files were copied to the MacBook and no staging service was started.
+
+### November 27, 2026 — Staging host preparation and production dependency audit
+
+- **Host setup confirmed by operator:** the Ubuntu 24.04 x86_64 MacBook now has Node.js 24.22.3/npm 11.19.1, PostgreSQL 18.7, and a `siteanalytics` role owning `site_analytics_staging`; PostgreSQL listens on localhost. The staging branch was cloned at `cecb8e8` and its production dependencies built and checked.
+- **Audit finding and fix:** the production dependency audit identified vulnerable `fast-uri`, Fastify, and `ip-address` versions. Updated only `package-lock.json` to compatible releases (Fastify 5.12.8, `fast-uri` 3.1.9/4.2.4, `ip-address` 10.7.6, plus required transitive patches). `npm audit fix --omit=dev` reported zero production vulnerabilities.
+- **Verification:** after restoring development dependencies, `npm run check` passed lint, TypeScript/Angular checks, 21 tests (8 database-only skips), and all workspace builds. `npm run test:db` passed 15/15 tests, including initialization, repeat migration, and checksum rejection. `git diff --check` passed.
+- **Next:** commit and publish the lockfile fix to the staging branch, then update the MacBook checkout and rebuild/prune its release. HTTPS/private access, the systemd service, and off-device backup/restore rehearsal remain open.
