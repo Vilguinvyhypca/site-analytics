@@ -416,3 +416,16 @@ For future entries, copy this structure and replace every placeholder:
 - **Verification:** after restoring development dependencies, `npm run check` passed lint, TypeScript/Angular checks, 21 tests (8 database-only skips), and all workspace builds. `npm run test:db` passed 15/15 tests, including initialization, repeat migration, and checksum rejection. `git diff --check` passed.
 - **Published:** lockfile fix is committed as `be4f8ab` and pushed to `feat/day-six-owner-admin`. The production-only audit is clean; the full development install still reports separate dev-tool advisories, which are excluded from the pruned staging runtime.
 - **Next:** update the MacBook checkout to `be4f8ab`, install the production dependency tree, and continue the `/opt` release and systemd setup. HTTPS/private access and the off-device backup/restore rehearsal remain open.
+
+### December 11, 2026 — Resume staging handoff
+
+- **Mail review:** DevOps reports the restored Ubuntu host and nightly Restic setup are operational, while the first scheduled backup, application-consistent capture, whole-disk image, and some boot-time mail checks remain pending. These are server-recovery items and do not change Site Analytics code status.
+- **Staging inventory correction:** the operator confirmed Ubuntu 24.04 x86_64, systemd 255, Node.js 24.22.3 under `/opt/node-v24.22.3-linux-x64`, PostgreSQL 18.7, and a localhost-only `siteanalytics` role/database. The MacBook checkout was fast-forwarded from `cecb8e8` to `6e86a6a`.
+- **Private access:** Tailscale is installed and the MacBook is named `site-analytics-staging`. Key-based SSH from the Windows device was confirmed, the SSH host fingerprint matched the MacBook, and the Windows agent has the key loaded. The desktop shortcut file was created; a click-through has not been confirmed.
+- **Dependency status:** production dependency pruning/audit reported zero vulnerabilities. A `npm run test:db` attempt returned exit code 1, but its first error was not captured. Reinstall development dependencies and rerun checks before staging installation. No staging service was started and collection remains disabled.
+- **Next:** resolve the database-test failure, then build and prune the production dependency tree, install the release under `/opt/site-analytics`, create the restricted service account and environment file, apply migrations, and start the systemd service for a private staging rehearsal. Complete restart/rollback and encrypted backup/restore checks before owner review.
+
+### December 25, 2026 — Windows shortcut icon helpers
+
+- **Added:** `scripts/shell/make_ico.ps1` for Windows PowerShell without Python, and `scripts/shell/make_ico.py` for Python/Pillow. Both convert a prepared image to a transparent square ICO; they do not remove a photo background. Usage and prerequisites are in `scripts/shell/README.md`.
+- **Scope:** utility scripts only; no application runtime behavior changed. No application tests were run for this documentation/tooling update.

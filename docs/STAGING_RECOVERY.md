@@ -2,11 +2,17 @@
 
 This is a preparation checklist, not a deployment record. The owner selected a
 separate MacBook Pro running Ubuntu 24.04 LTS on x86_64, with systemd 255, as
-the staging host. Node.js is not installed yet. Network/reverse-proxy setup,
-staging database, external backup destination, and uptime monitor are not
-configured or verified. Keep collection off until the owner approves a separate
-pilot. Do not point this service at MediaSpace or enable tracking on a live site
-as part of this rehearsal.
+the staging host. The operator reports Node.js 24.22.3 at
+`/opt/node-v24.22.3-linux-x64`, and PostgreSQL 18.7 active with the
+`siteanalytics` role and `site_analytics_staging` database; PostgreSQL listens
+on localhost. The checkout was updated to `6e86a6a`. Tailscale is installed and
+authenticated as `site-analytics-staging`; SSH access from the Windows desktop
+using a key was confirmed. A desktop shortcut was created but its click-through
+has not yet been confirmed. The service account, release install,
+environment/migrations, dashboard HTTPS/reverse-proxy setup, external backup,
+and uptime monitor are not configured or verified. Keep collection off until
+the owner approves a separate pilot. Do not point this service at MediaSpace or
+enable tracking on a live site as part of this rehearsal.
 
 ## Verified application behavior
 
@@ -111,7 +117,8 @@ Install or prepare:
 
 No Docker installation is required. The repository's embedded PostgreSQL test
 binary is Linux x64-specific; do not use `npm run db:dev` as the staging database.
-Install a normal PostgreSQL 18 service for the laptop's Linux architecture.
+Use the installed PostgreSQL 18 service for the laptop's Linux architecture;
+keep it bound to localhost and use the dedicated staging database/role.
 Automated browser tooling is for the test operator's machine and does not need to
 run on the staging host.
 
@@ -175,10 +182,12 @@ and environment file out of shared logs or screenshots. If health or readiness
 fails, inspect the service status and journal, correct the configuration, and
 repeat the local checks before adding HTTPS or remote access.
 
-These commands have not been run on the staging Linux laptop. Its Ubuntu 24.04
-x86_64 distribution, systemd 255, and absence of Node.js are confirmed; the
-administrator account, service-account creation, database installation, and
-network/access setup still need to be completed there.
+The operator has confirmed Ubuntu 24.04 x86_64, systemd 255, Node.js 24.22.3,
+PostgreSQL 18.7, and the local staging role/database. The commands above have
+not yet been run there. The service account, release tree, environment file,
+migrations/owner provisioning, network/access setup, and service start still
+need to be completed. The unit expects Node at
+`/opt/node-v24.22.3-linux-x64/bin/node`; confirm that path on the host.
 
 Install current Linux security updates, enable the firewall, use the dedicated
 non-admin service account for the app, and keep staging secrets out of the
