@@ -25,7 +25,7 @@ The secret signs the CSRF cookie and binds CSRF tokens. Keep it stable across
 process restarts. Owner session credentials are stored in PostgreSQL as SHA-256
 hashes of cryptographically random 32-byte tokens.
 
-Provision the owner using a password of 16–1024 characters. This Bash example reads
+Provision the owner using a password of 10–1024 characters. This Bash example reads
 it without echoing it or placing it in command arguments/history:
 
 ```bash

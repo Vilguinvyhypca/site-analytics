@@ -3,7 +3,7 @@ import { hash } from '@node-rs/argon2';
 import { pathToFileURL } from 'node:url';
 /** Provision/recover exactly one owner and revoke all sessions atomically. */
 export async function setOwner(pool, password) {
-  if (password.length < 16 || password.length > 1024) throw new Error('Use an owner password of 16–1024 characters');
+  if (password.length < 10 || password.length > 1024) throw new Error('Use an owner password of 10–1024 characters');
   const digest = await hash(password);
   const client = await pool.connect();
   try {
