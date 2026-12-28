@@ -429,3 +429,10 @@ For future entries, copy this structure and replace every placeholder:
 
 - **Added:** `scripts/shell/make_ico.ps1` for Windows PowerShell without Python, and `scripts/shell/make_ico.py` for Python/Pillow. Both convert a prepared image to a transparent square ICO; they do not remove a photo background. Usage and prerequisites are in `scripts/shell/README.md`.
 - **Scope:** utility scripts only; no application runtime behavior changed. No application tests were run for this documentation/tooling update.
+
+### December 27, 2026 — Production semver advisory patched
+
+- **Finding:** the staging production audit found `semver` 7.8.5 through Fastify. npm's advisory identifies 7.8.6 as the patched 7.x release.
+- **Change:** added a root npm override for `semver` 7.8.6 and regenerated the lockfile from the official npm registry metadata. `npm audit --omit=dev` now reports zero vulnerabilities.
+- **Verification:** `npm run check` passed lint, types, 21 tests (8 DB-only skips), and all builds. `npm run test:db` passed 15/15 tests.
+- **Next:** pull this dependency patch on the staging MacBook, install from the updated lockfile, prune development dependencies, and confirm its production audit before installing the service under `/opt/site-analytics`.
